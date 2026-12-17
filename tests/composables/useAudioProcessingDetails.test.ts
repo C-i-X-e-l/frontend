@@ -772,6 +772,7 @@ describe("buildAudioProcessingDetailsDisplay", () => {
 
   it.each([
     [CrossfadeMode.SMART_CROSSFADE, "Smart"],
+    [CrossfadeMode.LEVEL_CROSSFADE, "Level-triggered"],
     [CrossfadeMode.STANDARD_CROSSFADE, "Standard"],
   ])(
     "shows %s crossfade intent before a transition is reported",
@@ -811,6 +812,25 @@ describe("buildAudioProcessingDetailsDisplay", () => {
     ).toMatchObject({
       title: "Crossfade",
       subtitleParts: ["Voice-over, music ducked under it"],
+    });
+  });
+
+  it("shows a reported level-triggered crossfade over standard intent", () => {
+    const display = buildDisplay(
+      {
+        queue_processing: audioQueueProcessing({
+          crossfade_mode: CrossfadeMode.LEVEL_CROSSFADE,
+        }),
+      },
+      makeFormat(),
+      CrossfadeMode.STANDARD_CROSSFADE,
+    );
+
+    expect(
+      display.processingStages.find((stage) => stage.key === "crossfade"),
+    ).toMatchObject({
+      title: "Crossfade",
+      subtitleParts: ["Level-triggered"],
     });
   });
 
